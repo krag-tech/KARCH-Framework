@@ -4,7 +4,7 @@
     "type": "library",
     "keywords": ["framework", "karch", "php", "mvc", "crud"],
     "homepage": "https://karch.krag.lk",
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "Kenura R. Gunarathna",

@@ -34,4 +34,4 @@ The tests use SQLite. Set `KARCH_DSN`, `KARCH_USER` and `KARCH_PASSWORD` to run 
 
 Karch 2 isn't compatible with version 1. See the [upgrade guide](https://karch.krag.lk/docs/upgrade/). Please email security problems to info@krag.lk.
 
-Made by [KRAG](https://krag.lk).
+MIT licence. Made by [KRAG](https://krag.lk).
