@@ -1,0 +1,13 @@
+{% layout 'layout' %}
+<h1>Create an account</h1>
+<form method="post" class="box">
+    {% csrf %}
+    <label>Name <input name="name" value="{{ old.name }}" required maxlength="80" autocomplete="name"></label>
+    {% if errors.name %}<p class="error">{{ errors.name }}</p>{% endif %}
+    <label>Email <input type="email" name="email" value="{{ old.email }}" required maxlength="190" autocomplete="username"></label>
+    {% if errors.email %}<p class="error">{{ errors.email }}</p>{% endif %}
+    <label>Password, 10 letters or more <input type="password" name="password" required minlength="10" autocomplete="new-password"></label>
+    {% if errors.password %}<p class="error">{{ errors.password }}</p>{% endif %}
+    <button>Create account</button>
+</form>
+<p>Have an account? <a href="{{ '/login'|link }}">Sign in</a></p>

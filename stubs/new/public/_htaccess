@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule (^|/)\.(?!well-known(/|$)) - [F]
+RewriteRule ^uploads/.*\.(php\d?|phtml|phar)$ - [F,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]

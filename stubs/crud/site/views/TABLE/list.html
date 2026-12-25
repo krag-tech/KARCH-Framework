@@ -1,0 +1,21 @@
+{% layout 'layout' %}
+<div class="bar"><h1>__MANY__</h1><a class="button" href="{{ '/__TABLE__/new'|link }}">Add</a></div>
+__SEARCH__{% if items.total %}
+<div class="scroll"><table>
+    <thead><tr>
+__HEADS__
+        <th></th>
+    </tr></thead>
+    <tbody>
+    {% for item in items %}
+    <tr>
+__CELLS__
+        <td><details><summary>Delete</summary><form method="post" action="{{ '/__TABLE__'|link(item.id, 'delete') }}">{% csrf %}<button class="plain">Yes, delete it</button></form></details></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{{ items|pages }}
+{% else %}
+<p>Nothing here yet.</p>
+{% endif %}

@@ -1,0 +1,55 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sqlite:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+    steps: &steps
+      - uses: actions/checkout@v4
+      # Until Sroute 2.1 is released.
+      - uses: actions/checkout@v4
+        with: { repository: krag-tech/Sroute, ref: v2.1, path: _sroute }
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php || '8.3' }}
+          extensions: pdo_sqlite, pdo_mysql, pdo_pgsql
+          coverage: none
+      - run: |
+          composer config repositories.sroute '{"type":"path","url":"./_sroute","options":{"versions":{"krag/sroute":"2.1.0"}}}'
+          composer install --no-interaction --no-progress
+      - run: composer test
+  databases:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { name: mysql, dsn: 'mysql:host=127.0.0.1;port=3306;dbname=karch;charset=utf8mb4', user: root }
+          - { name: mariadb, dsn: 'mysql:host=127.0.0.1;port=3307;dbname=karch;charset=utf8mb4', user: root }
+          - { name: postgres, dsn: 'pgsql:host=127.0.0.1;port=5432;dbname=karch', user: postgres }
+    services:
+      mysql:
+        image: mysql:8.4
+        env: { MYSQL_ROOT_PASSWORD: test, MYSQL_DATABASE: karch }
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -ptest" --health-interval=5s --health-retries=20
+      mariadb:
+        image: mariadb:11
+        env: { MARIADB_ROOT_PASSWORD: test, MARIADB_DATABASE: karch }
+        ports: ['3307:3306']
+        options: --health-cmd="healthcheck.sh --connect" --health-interval=5s --health-retries=20
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: test, POSTGRES_DB: karch }
+        ports: ['5432:5432']
+        options: --health-cmd=pg_isready --health-interval=5s --health-retries=20
+    env:
+      KARCH_DSN: ${{ matrix.dsn }}
+      KARCH_USER: ${{ matrix.user }}
+      KARCH_PASSWORD: test
+    steps: *steps

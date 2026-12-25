@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if title %}{{ title }}{% else %}My app{% endif %}</title>
+    <link rel="stylesheet" href="{{ '/css/app.css'|link }}">
+</head>
+<body>
+<header><a href="{{ '/'|link }}">My app</a></header>
+<main>
+{% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+{{ content }}
+</main>
+</body>
+</html>

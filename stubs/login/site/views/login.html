@@ -1,0 +1,10 @@
+{% layout 'layout' %}
+<h1>Sign in</h1>
+<form method="post" class="box">
+    {% csrf %}
+    <label>Email <input type="email" name="email" value="{{ old.email }}" required autocomplete="username"></label>
+    {% if errors.email %}<p class="error">{{ errors.email }}</p>{% endif %}
+    <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
+    <button>Sign in</button>
+</form>
+<p>No account? <a href="{{ '/register'|link }}">Create one</a></p>

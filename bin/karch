@@ -1,0 +1,12 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+foreach ([$_composer_autoload_path ?? '', __DIR__.'/../vendor/autoload.php', __DIR__.'/../../../autoload.php'] as $file) {
+    if ($file !== '' && is_file($file)) {
+        require $file;
+        break;
+    }
+}
+exit((new Krag\Karch\Console((string) getcwd()))->run(array_slice($argv, 1)));

@@ -1,0 +1,7 @@
+/vendor/
+/storage/
+/site/config.php
+/public/uploads/
+*.sqlite
+.phpunit.cache/
+.DS_Store

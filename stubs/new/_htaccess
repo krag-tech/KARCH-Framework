@@ -1,0 +1,4 @@
+# For shared hosting, where this whole folder is the website.
+# If you can, point the website at the "public" folder instead and delete this file.
+RewriteEngine On
+RewriteRule ^(.*)$ public/$1 [L]
