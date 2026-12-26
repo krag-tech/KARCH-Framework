@@ -1,5 +1,7 @@
 # Karch
 
+[![The Karch website](.github/cover.webp)](https://karch.krag.lk)
+
 **A small, whole PHP framework.** Models, tables, login, uploads and tests, on top of [Sroute](https://sroute.krag.lk). It needs PHP 8.1.
 
 [Documentation](https://karch.krag.lk/docs/) · [Your first app](https://karch.krag.lk/docs/first-app/)
